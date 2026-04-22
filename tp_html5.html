@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travaux Pratiques HTML5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS3 — DESIGN ===== */
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #151822;
+      --border:    #252a38;
+      --accent:    #f0c040;
+      --accent2:   #3de8a0;
+      --accent3:   #e05c8a;
+      --text:      #e8eaf0;
+      --muted:     #7a7f94;
+      --radius:    10px;
+      --mono:      'DM Mono', monospace;
+      --sans:      'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 70% 0%, rgba(240,192,64,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 30% at 10% 80%, rgba(61,232,160,.06) 0%, transparent 60%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    header .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .18em;
+      color: var(--accent);
+      border: 1px solid rgba(240,192,64,.35);
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    header h1 span { color: var(--accent); }
+    header p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .85rem;
+    }
+
+    /* ---- GRID ---- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(240,192,64,.3); }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .card.yellow::before  { background: var(--accent); }
+    .card.green::before   { background: var(--accent2); }
+    .card.pink::before    { background: var(--accent3); }
+    .card.multi::before   { background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title .num {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ---- FORM ELEMENTS ---- */
+    label {
+      display: block;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    label:first-of-type { margin-top: 0; }
+
+    input, select, textarea, datalist {
+      width: 100%;
+      background: #0d0f14;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: .88rem;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(240,192,64,.12);
+    }
+    input[type="color"] { padding: 4px 6px; height: 40px; cursor: pointer; }
+    input[type="range"] {
+      padding: 0; height: 6px; cursor: pointer;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--border) 0%);
+      border-radius: 99px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    input[type="checkbox"], input[type="radio"] {
+      width: auto; display: inline-block; margin-right: 6px;
+      accent-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7f94'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+    fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+    legend { font-family: var(--mono); font-size: .72rem; color: var(--muted); padding: 0 6px; letter-spacing: .1em; text-transform: uppercase; }
+    .check-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; font-family: var(--mono); font-size: .83rem; }
+    output { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+
+    /* ---- BUTTONS ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      font-family: var(--sans);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn:hover   { opacity: .88; transform: translateY(-1px); }
+    .btn:active  { transform: translateY(0); }
+    .btn-yellow  { background: var(--accent); color: #0d0f14; }
+    .btn-green   { background: var(--accent2); color: #0d0f14; }
+    .btn-pink    { background: var(--accent3); color: #fff; }
+
+    /* ---- RESULT BOXES ---- */
+    .result {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: .88rem;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background .4s;
+    }
+    .result.ok   { background: rgba(61,232,160,.08); border-color: rgba(61,232,160,.3); color: var(--accent2); }
+    .result.warn { background: rgba(224,92,138,.08); border-color: rgba(224,92,138,.3); color: var(--accent3); }
+    .result.info { background: rgba(240,192,64,.08);  border-color: rgba(240,192,64,.3);  color: var(--accent); }
+    .result .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .result.ok   .dot { background: var(--accent2); }
+    .result.warn .dot { background: var(--accent3); }
+    .result.info .dot { background: var(--accent); }
+
+    /* ---- ARRAY DISPLAY ---- */
+    .array-viz {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 10px;
+    }
+    .array-viz .cell {
+      font-family: var(--mono);
+      font-size: .8rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      transition: all .3s;
+    }
+    .array-viz .cell.found { background: rgba(61,232,160,.18); border-color: var(--accent2); color: var(--accent2); }
+
+    /* ---- FULL WIDTH ---- */
+    .full { grid-column: 1 / -1; }
+
+    /* ---- PROGRESS ---- */
+    progress {
+      width: 100%; height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+      background: var(--border);
+      border: none;
+    }
+    progress::-webkit-progress-bar   { background: var(--border); border-radius: 99px; }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+    progress::-moz-progress-bar      { background: var(--accent); border-radius: 99px; }
+
+    meter {
+      width: 100%; height: 8px;
+      margin-top: 6px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">HTML5 · CSS3 · JavaScript</div>
+  <h1>Travaux <span>Pratiques</span> de DAIROU IDRISSA</h1>
+  <p>Tous les champs HTML5 + 3 fonctions JavaScript</p>
+</header>
+
+<div class="grid">
+
+  <!-- ============================================================
+       CARD 1 — FONCTION JS 1 : CALCUL DE TAXE (17%)
+       ============================================================ -->
+  <div class="card yellow">
+    <div class="card-title"><span class="num">JS 01</span> Calcul de Taxe (17%)</div>
+
+    <label for="prix">Prix de l'article (€)</label>
+    <input type="number" id="prix" name="prix" min="0" step="0.01" placeholder="Ex : 150.00">
+
+    <button class="btn btn-yellow" onclick="calculerTaxe()">
+      &#9654; Calculer la taxe
+    </button>
+
+    <div class="result info" id="resultat-taxe">
+      <span class="dot"></span>
+      <span>Entrez un prix et cliquez sur le bouton.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CARD 2 — FONCTION JS 2 : DATE DU JOUR
+       ============================================================ -->
+  <div class="card green">
+    <div class="card-title"><span class="num">JS 02</span> Date du Jour</div>
+
+    <p style="font-family:var(--mono);font-size:.83rem;color:var(--muted);margin-bottom:8px;">
+      Cliquez pour afficher la date et l'heure actuelles.
+    </p>
+
+    <!-- Date & Time input (champ HTML5 de type date / time) -->
+    <label for="champ-date">Champ de type <code>date</code></label>
+    <input type="date" id="champ-date" name="champ-date">
+
+    <label for="champ-time">Champ de type <code>time</code></label>
+    <input type="time" id="champ-time" name="champ-time">
+
+    <label for="champ-datetime">Champ de type <code>datetime-local</code></label>
+    <input type="datetime-local" id="champ-datetime" name="champ-datetime">
+
+    <button class="btn btn-green" onclick="afficherDate()">
+      &#128197; Afficher la date du jour
+    </button>
+
+    <div class="result ok" id="resultat-date">
+      <span class="dot"></span>
+      <span>La date s'affichera ici.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CARD 3 — FONCTION JS 3 : RECHERCHE DANS UN ARRAY
+       ============================================================ -->
+  <div class="card pink">
+    <div class="card-title"><span class="num">JS 03</span> Recherche dans un Array</div>
+
+    <p style="font-family:var(--mono);font-size:.83rem;color:var(--muted);margin-bottom:10px;">
+      Array : [12, 7, 34, 5, 89, 42, 17, 66, 3, 55]
+    </p>
+
+    <div class="array-viz" id="array-viz">
+      <!-- cases générées par JS -->
+    </div>
+
+    <label for="valeur-recherche" style="margin-top:14px;">Entier à rechercher</label>
+    <input type="number" id="valeur-recherche" name="valeur-recherche"
+           placeholder="Ex : 42" step="1">
+
+    <button class="btn btn-pink" onclick="rechercherDansArray()">
+      &#128269; Rechercher
+    </button>
+
+    <div class="result" id="resultat-array">
+      <span class="dot"></span>
+      <span>Entrez une valeur et lancez la recherche.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CARD 4 — TOUS LES AUTRES CHAMPS HTML5 (pleine largeur)
+       ============================================================ -->
+  <div class="card multi full">
+    <div class="card-title"><span class="num">HTML5</span> Tous les types de champs</div>
+
+    <div class="grid" style="gap:18px;">
+
+      <!-- Colonne A -->
+      <div>
+        <label for="c-text">type="text"</label>
+        <input type="text" id="c-text" name="c-text" placeholder="Texte libre">
+
+        <label for="c-email">type="email"</label>
+        <input type="email" id="c-email" name="c-email" placeholder="exemple@mail.com">
+
+        <label for="c-password">type="password"</label>
+        <input type="password" id="c-password" name="c-password" placeholder="Mot de passe">
+
+        <label for="c-tel">type="tel"</label>
+        <input type="tel" id="c-tel" name="c-tel" placeholder="+33 6 00 00 00 00">
+
+        <label for="c-url">type="url"</label>
+        <input type="url" id="c-url" name="c-url" placeholder="https://exemple.com">
+
+        <label for="c-search">type="search"</label>
+        <input type="search" id="c-search" name="c-search" placeholder="Rechercher…">
+
+        <label for="c-number">type="number"</label>
+        <input type="number" id="c-number" name="c-number" min="0" max="999" step="1" value="10">
+
+        <label for="c-textarea">Textarea</label>
+        <textarea id="c-textarea" name="c-textarea" rows="3" placeholder="Texte multiligne…"></textarea>
+      </div>
+
+      <!-- Colonne B -->
+      <div>
+        <label for="c-select">Select (liste déroulante)</label>
+        <select id="c-select" name="c-select">
+          <option value="">-- Choisissez --</option>
+          <option value="1">Option A</option>
+          <option value="2">Option B</option>
+          <option value="3">Option C</option>
+        </select>
+
+        <label for="c-select-multi">Select multiple</label>
+        <select id="c-select-multi" name="c-select-multi" multiple size="3"
+                style="height:80px;">
+          <option value="a">Alpha</option>
+          <option value="b">Beta</option>
+          <option value="c">Gamma</option>
+          <option value="d">Delta</option>
+        </select>
+
+        <label for="c-file">type="file"</label>
+        <input type="file" id="c-file" name="c-file" accept="image/*,.pdf">
+
+        <label for="c-color">type="color"</label>
+        <input type="color" id="c-color" name="c-color" value="#f0c040">
+
+        <label for="c-range">type="range" (<output id="range-val">50</output>)</label>
+        <input type="range" id="c-range" name="c-range" min="0" max="100" value="50"
+               oninput="document.getElementById('range-val').value=this.value"
+               style="--val:50%">
+
+        <label for="c-progress">Progress (HTML5)</label>
+        <progress id="c-progress" value="65" max="100"></progress>
+
+        <label for="c-meter">Meter (HTML5)</label>
+        <meter id="c-meter" min="0" max="100" low="30" high="75" optimum="80" value="70"
+               style="width:100%;height:20px;"></meter>
+
+        <label for="c-hidden">type="hidden" (valeur invisible : "TP2024")</label>
+        <input type="hidden" id="c-hidden" name="c-hidden" value="TP2024">
+        <p style="font-family:var(--mono);font-size:.72rem;color:var(--muted);">
+          Champ caché — non visible dans le rendu.
+        </p>
+      </div>
+
+      <!-- Colonne C -->
+      <div>
+        <label for="c-month">type="month"</label>
+        <input type="month" id="c-month" name="c-month">
+
+        <label for="c-week">type="week"</label>
+        <input type="week" id="c-week" name="c-week">
+
+        <label for="c-autocomplete">type="text" + datalist (autocomplete)</label>
+        <input type="text" id="c-autocomplete" name="c-autocomplete"
+               list="langues-list" placeholder="Commencez à taper…">
+        <datalist id="langues-list">
+          <option value="HTML5">
+          <option value="CSS3">
+          <option value="JavaScript">
+          <option value="Python">
+          <option value="PHP">
+          <option value="SQL">
+        </datalist>
+
+        <fieldset style="margin-top:14px;">
+          <legend>Cases à cocher (checkbox)</legend>
+          <div class="check-row">
+            <input type="checkbox" id="ch1" name="ch1" value="html" checked>
+            <label for="ch1" style="display:inline;margin:0;text-transform:none;letter-spacing:0;color:var(--text);">HTML</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="ch2" name="ch2" value="css">
+            <label for="ch2" style="display:inline;margin:0;text-transform:none;letter-spacing:0;color:var(--text);">CSS</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="ch3" name="ch3" value="js" checked>
+            <label for="ch3" style="display:inline;margin:0;text-transform:none;letter-spacing:0;color:var(--text);">JavaScript</label>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin-top:14px;">
+          <legend>Boutons radio</legend>
+          <div class="check-row">
+            <input type="radio" id="r1" name="niveau" value="debutant">
+            <label for="r1" style="display:inline;margin:0;text-transform:none;letter-spacing:0;color:var(--text);">Débutant</label>
+          </div>
+          <div class="check-row">
+            <input type="radio" id="r2" name="niveau" value="intermediaire" checked>
+            <label for="r2" style="display:inline;margin:0;text-transform:none;letter-spacing:0;color:var(--text);">Intermédiaire</label>
+          </div>
+          <div class="check-row">
+            <input type="radio" id="r3" name="niveau" value="avance">
+            <label for="r3" style="display:inline;margin:0;text-transform:none;letter-spacing:0;color:var(--text);">Avancé</label>
+          </div>
+        </fieldset>
+
+        <label for="c-submit" style="margin-top:14px;">Boutons de formulaire</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <input type="submit" value="Envoyer" id="c-submit"
+                 style="cursor:pointer;background:var(--accent);color:#0d0f14;font-weight:700;border:none;padding:9px 18px;border-radius:6px;font-family:var(--sans);">
+          <input type="reset" value="Réinitialiser"
+                 style="cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--border);padding:9px 18px;border-radius:6px;font-family:var(--sans);">
+          <input type="button" value="Bouton JS"
+                 onclick="alert('Bouton type=button cliqué !')"
+                 style="cursor:pointer;background:var(--accent3);color:#fff;border:none;padding:9px 18px;border-radius:6px;font-family:var(--sans);font-weight:700;">
+          <input type="image" src="https://placehold.co/80x36/0d0f14/f0c040?text=Image+btn"
+                 alt="Bouton image" style="border:1px solid var(--border);border-radius:6px;">
+        </div>
+      </div>
+
+    </div><!-- /inner grid -->
+  </div><!-- /card full -->
+
+</div><!-- /grid -->
+
+<footer>TP HTML5 · CSS3 · JavaScript — tous droits réservés</footer>
+
+<!-- ================================================================
+     JAVASCRIPT — 3 FONCTIONS
+     ================================================================ -->
+<script>
+
+  /* ------------------------------------------------------------------
+     FONCTION 1 : Calcul de la taxe (17%) sur un prix d'article
+     ------------------------------------------------------------------ */
+  function calculerTaxe() {
+    const prixInput = document.getElementById('prix');
+    const resultat  = document.getElementById('resultat-taxe');
+    const prix = parseFloat(prixInput.value);
+
+    if (isNaN(prix) || prix < 0) {
+      resultat.className = 'result warn';
+      resultat.innerHTML = '<span class="dot"></span><span>❌ Veuillez entrer un prix valide (≥ 0).</span>';
+      return;
+    }
+
+    const TAUX  = 0.17;                          // 17 %
+    const taxe  = prix * TAUX;
+    const total = prix + taxe;
+
+    resultat.className = 'result info';
+    resultat.innerHTML =
+      `<span class="dot"></span>
+       <span>
+         Prix HT : <strong>${prix.toFixed(2)} €</strong>
+         &nbsp;|&nbsp; Taxe (17%) : <strong>${taxe.toFixed(2)} €</strong>
+         &nbsp;|&nbsp; Prix TTC : <strong>${total.toFixed(2)} €</strong>
+       </span>`;
+  }
+
+
+  /* ------------------------------------------------------------------
+     FONCTION 2 : Afficher la date du jour (et remplir les champs date)
+     ------------------------------------------------------------------ */
+  function afficherDate() {
+    const maintenant = new Date();
+
+    // --- Formatage français ---
+    const options = {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    };
+    const dateStr = maintenant.toLocaleDateString('fr-FR', options);
+
+    // --- Remplir les champs HTML5 date / time / datetime-local ---
+    const pad = n => String(n).padStart(2, '0');
+    const y  = maintenant.getFullYear();
+    const mo = pad(maintenant.getMonth() + 1);
+    const d  = pad(maintenant.getDate());
+    const h  = pad(maintenant.getHours());
+    const mi = pad(maintenant.getMinutes());
+
+    document.getElementById('champ-date').value     = `${y}-${mo}-${d}`;
+    document.getElementById('champ-time').value     = `${h}:${mi}`;
+    document.getElementById('champ-datetime').value = `${y}-${mo}-${d}T${h}:${mi}`;
+
+    // --- Afficher dans la boîte résultat ---
+    const resultat = document.getElementById('resultat-date');
+    resultat.className = 'result ok';
+    resultat.innerHTML =
+      `<span class="dot"></span><span>📅 ${dateStr}</span>`;
+  }
+
+
+  /* ------------------------------------------------------------------
+     FONCTION 3 : Vérifier l'existence d'un élément dans un Array
+     Retourne true si trouvé, false sinon
+     ------------------------------------------------------------------ */
+  const TABLEAU = [12, 7, 34, 5, 89, 42, 17, 66, 3, 55];
+
+  function existeDansArray(tableau, valeur) {
+    for (let i = 0; i < tableau.length; i++) {
+      if (tableau[i] === valeur) return true;
+    }
+    return false;                                // ← valeur booléenne
+  }
+
+  function rechercherDansArray() {
+    const input    = document.getElementById('valeur-recherche');
+    const resultat = document.getElementById('resultat-array');
+    const cellules = document.querySelectorAll('#array-viz .cell');
+    const val      = parseInt(input.value, 10);
+
+    // Réinitialiser surbrillance
+    cellules.forEach(c => c.classList.remove('found'));
+
+    if (isNaN(val)) {
+      resultat.className = 'result warn';
+      resultat.innerHTML = '<span class="dot"></span><span>❌ Veuillez entrer un nombre entier.</span>';
+      return;
+    }
+
+    const trouve = existeDansArray(TABLEAU, val);   // ← appel de la fonction
+
+    if (trouve) {
+      resultat.className = 'result ok';
+      resultat.innerHTML =
+        `<span class="dot"></span>
+         <span>✅ <strong>${val}</strong> existe dans le tableau → <strong>true</strong></span>`;
+      // Mettre en évidence la case correspondante
+      cellules.forEach(c => {
+        if (parseInt(c.textContent, 10) === val) c.classList.add('found');
+      });
+    } else {
+      resultat.className = 'result warn';
+      resultat.innerHTML =
+        `<span class="dot"></span>
+         <span>❌ <strong>${val}</strong> n'existe PAS dans le tableau → <strong>false</strong></span>`;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     INITIALISATION : dessiner les cases de l'array au chargement
+     ------------------------------------------------------------------ */
+  (function initArrayViz() {
+    const container = document.getElementById('array-viz');
+    TABLEAU.forEach(n => {
+      const div = document.createElement('div');
+      div.className = 'cell';
+      div.textContent = n;
+      container.appendChild(div);
+    });
+  })();
+
+</script>
+</body>
+</html>
